@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculadora simples</title>
+  <script>
+    function somar(a, b) {
+      return a + b;
+    }
+
+    function subtrair(a, b) {
+      return a - b;
+    }
+
+    function multiplicar(a, b) {
+      return a * b;
+    }
+
+    function dividir(a, b) {
+      if (b === 0) return "Não é possível dividir por zero!";
+      return a / b;
+    }
+
+    function clicarSomar() {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      document.getElementById("resultado").innerHTML = "Resultado: " + somar(n1, n2);
+    }
+
+    function clicarSubtrair() {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      document.getElementById("resultado").innerHTML = "Resultado: " + subtrair(n1, n2);
+    }
+
+    function clicarMultiplicar() {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      document.getElementById("resultado").innerHTML = "Resultado: " + multiplicar(n1, n2);
+    }
+
+    function clicarDividir() {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      document.getElementById("resultado").innerHTML = "Resultado: " + dividir(n1, n2);
+    }
+  </script>
+</head>
+
+<body>
+  <input id="num1" type="number" placeholder="Número 1">
+  <input id="num2" type="number" placeholder="Número 2">
+  <br><br>
+  <button onclick="clicarSomar()">Somar</button>
+  <button onclick="clicarSubtrair()">Subtrair</button>
+  <button onclick="clicarMultiplicar()">Multiplicar</button>
+  <button onclick="clicarDividir()">Dividir</button>
+  <br>
+  <p id="resultado">Resultado:</p>
+
+  <hr>
+  <h3>Testes:</h3>
+  <div id="resultados-testes"></div>
+
+  <script>
+    function testar(descricao, fn) {
+      try {
+        fn();
+        document.getElementById("resultados-testes").innerHTML += "✅ PASSOU: " + descricao + "<br>";
+      } catch (e) {
+        document.getElementById("resultados-testes").innerHTML += "❌ FALHOU: " + descricao + " → " + e.message + "<br>";
+      }
+    }
+
+    testar("Soma de positivos", () => {
+      if (somar(3, 4) !== 7) throw new Error("Esperado 7");
+    });
+
+    testar("Subtração simples", () => {
+      if (subtrair(10, 3) !== 7) throw new Error("Esperado 7");
+    });
+
+    testar("Multiplicação", () => {
+      if (multiplicar(3, 4) !== 12) throw new Error("Esperado 12");
+    });
+
+    testar("Divisão por zero", () => {
+      if (dividir(10, 0) !== "Não é possível dividir por zero!") throw new Error("Esperado mensagem de erro");
+    });
+  </script>
+</body>
+</html>
